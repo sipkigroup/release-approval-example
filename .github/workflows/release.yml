@@ -1,0 +1,41 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - run: make dist                                   # your build: it writes the files into dist/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write          # GitHub's OIDC token names this repository, ref and commit to Deus Witness
+      contents: write          # gh release create
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333   # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: sipkigroup/release-approval@12cb17715e1821998cc4c44d81f44e748f4674ff   # the release you picked (Pin the full commit SHA)
+        with:
+          files: dist/*
+          destination: github-releases:${{ github.repository }}
+          agent: ${{ vars.DW_AGENT }}
+          owner-kid: ${{ vars.DW_OWNER_KID }}
+      - run: gh release create "$GITHUB_REF_NAME" dist/* release-receipt/* --repo "$GITHUB_REPOSITORY"   # only if approved and verified
+        env:
+          GH_TOKEN: ${{ github.token }}
