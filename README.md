@@ -31,10 +31,11 @@ v/bin/deus-witness-verify-release rel/ra_XXXXXXXXXXXXXXXX.dwr --owner-kid=<DW_OW
   --dest=github-releases:sipkigroup/release-approval-example -- rel/greet.pyz rel/SHA256SUMS
 ```
 
-The nonce is in the `<rid>.json` next to the receipt in the job's `release-receipt` artifact (the run's log prints the whole
-command). The last line is `RESULT: VALID` (exit 0), or `RESULT: INVALID <reason>` (exit 1). Change one byte of `greet.pyz`
-and it prints `RESULT: INVALID RELEASE_ARTIFACT_HASH`. Add `--at=<unix time of the approval>` if you check after the
-receipt's validity window; without an anchor (`--owner-kid`) the answer is `NOT PROVEN`, not `VALID`.
+The nonce, the commit and the approval time are in the `ra_XXXXXXXXXXXXXXXX.json` that sits next to the receipt in the
+release assets (the run's log prints the whole command). The last line is `RESULT: VALID` (exit 0) or `RESULT: INVALID <reason>`
+(exit 1). Change one byte of `greet.pyz` and it prints `RESULT: INVALID RELEASE_ARTIFACT_HASH`. `--at=<unix time of the
+approval>` (the `at` field of the json) is optional: it checks the receipt as at that moment. Without `--owner-kid` the answer
+is `NOT PROVEN`, not `VALID`: nobody has said whose signature to expect.
 
 ## Honest limits of this early version
 
