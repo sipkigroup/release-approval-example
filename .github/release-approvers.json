@@ -1,0 +1,11 @@
+{
+  "what": "Who the publisher of this repository accepts as release approver. Pass these values to deus-witness-verify-release as --owner-kid and --trust-head. They are published here, by the publisher, so that you do not take them from a receipt or from the Deus Witness server.",
+  "repository": "sipkigroup/release-approval-example",
+  "repository_id": 1509560523,
+  "repository_owner_id": 345297342,
+  "owner_kid": "407227b5e8a6b05c3ba90057f4a915c8d42b27fd5b9c76ce0ea92c99de9c07fa",
+  "trust_head": "93411f20de20db49fb78f9ea000febe652c8c714b49a08204f9150022ef7a9f0",
+  "list": "version 1: one approver (the owner_kid above), threshold 1, signed for this repository's ids on https://witness.sipkigroup.com",
+  "valid_for": "releases v0.1.0 and later, until this file changes; read its history with: git log -p -- .github/release-approvers.json",
+  "published": "2026-12-24, after v0.1.0 was released"
+}
